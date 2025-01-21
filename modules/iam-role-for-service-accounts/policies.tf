@@ -505,11 +505,11 @@ data "aws_iam_policy_document" "external_secrets" {
     for_each = length(var.external_secrets_ssm_parameter_arns) > 0 ? [1] : []
 
     content {
-      actions = [
+      actions = concat([
         "ssm:GetParameter",
         "ssm:GetParameters",
         "ssm:GetParametersByPath"
-      ]
+      ], var.additional_parameter_permissions)
 
       resources = var.external_secrets_ssm_parameter_arns
     }
