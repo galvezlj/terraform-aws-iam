@@ -516,7 +516,7 @@ data "aws_iam_policy_document" "external_secrets" {
   }
 
   statement {
-    actions   = ["secretsmanager:ListSecrets", "secretsmanager:BatchGetSecretValue"]
+    actions   = ["secretsmanager:ListSecrets"]
     resources = ["*"]
   }
 
@@ -527,6 +527,7 @@ data "aws_iam_policy_document" "external_secrets" {
       actions = [
         "secretsmanager:GetResourcePolicy",
         "secretsmanager:GetSecretValue",
+        "secretsmanager:BatchGetSecretValue",
         "secretsmanager:DescribeSecret",
         "secretsmanager:ListSecretVersionIds"
       ]
